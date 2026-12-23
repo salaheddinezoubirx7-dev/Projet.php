@@ -1,0 +1,3 @@
+Photographs are separate files, one per menu item, plus the homepage table and the About dining room.
+Sources are Wikimedia Commons photographs, used under their respective Creative Commons or public-domain licenses.
+Dish names, descriptions, prices and stock were not changed.

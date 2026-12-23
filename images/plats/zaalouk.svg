@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Zaalouk">
+  <rect width="640" height="480" fill="#F4E6F2"/>
+  <circle cx="320" cy="210" r="118" fill="#6B3F69"/>
+  <circle cx="320" cy="210" r="78" fill="#FFFDF8" opacity="0.18"/>
+  <text x="320" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#FFFDF8">Zaalouk</text>
+  <text x="320" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#6B3F69">MundiaFood</text>
+</svg>

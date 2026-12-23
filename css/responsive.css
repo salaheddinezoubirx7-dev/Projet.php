@@ -1,0 +1,76 @@
+﻿/* Breakpoints match variables.css: --bp-md 48rem, --bp-lg 64rem.
+   Custom properties cannot be used inside media query conditions. */
+
+@media (min-width: 48rem) {
+  .burger,
+  .nav-toggle {
+    display: none;
+  }
+
+  .navbar__panel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .nav-links,
+  .nav-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .filters {
+    grid-template-columns: 1.4fr auto auto auto;
+  }
+
+  .split,
+  .detail,
+  .contact-grid,
+  .reserve-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .detail {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+
+  .cart-line {
+    grid-template-columns: 5rem 1.4fr auto auto auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .admin-sidebar {
+    width: var(--sidebar);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .admin-shell {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none;
+  }
+}

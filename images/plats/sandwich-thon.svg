@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Thon">
+  <rect width="640" height="480" fill="#E5F3F8"/>
+  <circle cx="320" cy="210" r="118" fill="#1F6A8A"/>
+  <circle cx="320" cy="210" r="78" fill="#FFFDF8" opacity="0.18"/>
+  <text x="320" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#FFFDF8">Thon</text>
+  <text x="320" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1F6A8A">MundiaFood</text>
+</svg>
