@@ -1,0 +1,13 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PHP and Apache runtime files
+*.log
+.phpunit.result.cache
+
+# XAMPP uploads generated at runtime
+uploads/plats/*
+!uploads/plats/.htaccess

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Mousse">
-  <rect width="640" height="480" fill="#F4E8E4"/>
-  <circle cx="320" cy="210" r="118" fill="#5C3A32"/>
-  <circle cx="320" cy="210" r="78" fill="#FFFDF8" opacity="0.18"/>
-  <text x="320" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#FFFDF8">Mousse</text>
-  <text x="320" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#5C3A32">MundiaFood</text>
-</svg>
