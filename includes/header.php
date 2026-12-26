@@ -22,7 +22,7 @@ if (!headers_sent()) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(url('css/main.css')) ?>">
-    <link rel="icon" href="<?= e(url('images/logo.svg')) ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= e(url('images/favicon-mundiapolis.png')) ?>" type="image/png">
 </head>
 <body class="page-<?= e($page_key !== '' ? $page_key : 'default') ?>">
 <a class="skip-link" href="#contenu"><?= e(COPY['skip']) ?></a>

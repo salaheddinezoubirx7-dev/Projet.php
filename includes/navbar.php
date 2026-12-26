@@ -6,11 +6,10 @@ $user = current_user();
     <nav class="navbar" aria-label="<?= e(COPY['nav_main']) ?>">
         <div class="container navbar__inner">
             <a class="brand" href="<?= e(url('index.php')) ?>">
-                <img src="<?= e(url('images/logo.svg')) ?>" width="40" height="40" alt="">
-                <span><?= e(SITE_NAME) ?></span>
+                <img class="brand__logo" src="<?= e(url('images/logo-mundiapolis.png')) ?>" width="539" height="156" alt="Université Mundiapolis">
             </a>
-            <input class="nav-toggle" id="nav-toggle" type="checkbox">
-            <label class="burger" for="nav-toggle">
+            <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="<?= e(COPY['nav_toggle']) ?>">
+            <label class="burger" for="nav-toggle" role="button" tabindex="0" aria-controls="nav-menu" aria-expanded="false">
                 <span class="sr-only"><?= e(COPY['nav_toggle']) ?></span>
                 <span></span><span></span><span></span>
             </label>
@@ -19,7 +18,7 @@ $user = current_user();
                     <?php foreach (NAV_LINKS as $link): ?>
                         <?php $active = is_active_page($link['key']); ?>
                         <li>
-                            <a class="nav-link<?= $link['key'] === 'reservation' ? ' nav-link--cta' : '' ?><?= $active ? ' is-active' : '' ?>"
+                            <a class="nav-link<?= $active ? ' is-active' : '' ?>"
                                href="<?= e(url($link['url'])) ?>"
                                <?= $active ? 'aria-current="page"' : '' ?>><?= e($link['label']) ?></a>
                         </li>

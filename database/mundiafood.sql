@@ -1,6 +1,5 @@
 -- MundiaFood schema and seed data
--- Import this file once from phpMyAdmin or the mysql client.
--- Re-importing DROPS the existing mundiafood database.
+-- Safe to import repeatedly; existing tables and data are preserved.
 -- Default passwords (bcrypt):
 --   admin@mundiafood.com                      Admin@123
 --   amina.bensalem@student.mundiafood.ma      Client@123
@@ -11,13 +10,12 @@ SET NAMES utf8mb4;
 SET time_zone = '+01:00';
 SET FOREIGN_KEY_CHECKS = 0;
 
-DROP DATABASE IF EXISTS mundiafood;
-CREATE DATABASE mundiafood
+CREATE DATABASE IF NOT EXISTS mundiafood
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 USE mundiafood;
 
-CREATE TABLE utilisateurs (
+CREATE TABLE IF NOT EXISTS utilisateurs (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nom VARCHAR(80) NOT NULL,
   prenom VARCHAR(80) NOT NULL,
@@ -36,7 +34,7 @@ CREATE TABLE utilisateurs (
   KEY idx_utilisateurs_actif (actif)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE categories (
+CREATE TABLE IF NOT EXISTS categories (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nom VARCHAR(80) NOT NULL,
   description VARCHAR(255) NOT NULL DEFAULT '',
@@ -46,7 +44,7 @@ CREATE TABLE categories (
   KEY idx_categories_ordre (ordre)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE plats (
+CREATE TABLE IF NOT EXISTS plats (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   categorie_id INT UNSIGNED NOT NULL,
   nom VARCHAR(120) NOT NULL,
@@ -66,7 +64,7 @@ CREATE TABLE plats (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE menus_jour (
+CREATE TABLE IF NOT EXISTS menus_jour (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   date_menu DATE NOT NULL,
   titre VARCHAR(150) NOT NULL,
@@ -74,7 +72,7 @@ CREATE TABLE menus_jour (
   UNIQUE KEY uk_menus_jour_date (date_menu)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE menu_jour_plats (
+CREATE TABLE IF NOT EXISTS menu_jour_plats (
   menu_id INT UNSIGNED NOT NULL,
   plat_id INT UNSIGNED NOT NULL,
   PRIMARY KEY (menu_id, plat_id),
@@ -87,7 +85,7 @@ CREATE TABLE menu_jour_plats (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE commandes (
+CREATE TABLE IF NOT EXISTS commandes (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   utilisateur_id INT UNSIGNED NOT NULL,
   date_commande DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -104,7 +102,7 @@ CREATE TABLE commandes (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE commande_details (
+CREATE TABLE IF NOT EXISTS commande_details (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   commande_id INT UNSIGNED NOT NULL,
   plat_id INT UNSIGNED NOT NULL,
@@ -121,7 +119,7 @@ CREATE TABLE commande_details (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE horaires (
+CREATE TABLE IF NOT EXISTS horaires (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   jour_semaine TINYINT NOT NULL,
   service ENUM('petit_dejeuner', 'dejeuner', 'diner') NOT NULL,
@@ -133,7 +131,7 @@ CREATE TABLE horaires (
   CONSTRAINT chk_horaires_jour CHECK (jour_semaine BETWEEN 1 AND 7)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE fermetures_exceptionnelles (
+CREATE TABLE IF NOT EXISTS fermetures_exceptionnelles (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   date_debut DATE NOT NULL,
   date_fin DATE NOT NULL,
@@ -142,7 +140,7 @@ CREATE TABLE fermetures_exceptionnelles (
   KEY idx_fermetures_dates (date_debut, date_fin)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE reservations (
+CREATE TABLE IF NOT EXISTS reservations (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   utilisateur_id INT UNSIGNED NOT NULL,
   date_reservation DATE NOT NULL,
@@ -160,7 +158,7 @@ CREATE TABLE reservations (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE parametres (
+CREATE TABLE IF NOT EXISTS parametres (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   cle VARCHAR(80) NOT NULL,
   valeur TEXT NOT NULL,
@@ -168,7 +166,7 @@ CREATE TABLE parametres (
   UNIQUE KEY uk_parametres_cle (cle)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE avis (
+CREATE TABLE IF NOT EXISTS avis (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   plat_id INT UNSIGNED NOT NULL,
   utilisateur_id INT UNSIGNED NOT NULL,
@@ -187,7 +185,7 @@ CREATE TABLE avis (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE messages_contact (
+CREATE TABLE IF NOT EXISTS messages_contact (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nom VARCHAR(120) NOT NULL,
   email VARCHAR(190) NOT NULL,

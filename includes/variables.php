@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SITE_NAME = 'MundiaFood';
+const SITE_NAME = 'Mundiapolis';
 const SITE_TAGLINE = 'Le restaurant universitaire';
 const CURRENCY = 'MAD';
 const PER_PAGE = 9;
@@ -16,9 +16,9 @@ const DUREE_CRENEAU_DEFAUT = 30;
 const PLACES_MAX_DEFAUT = 8;
 const STOCK_BAS = 5;
 
-const CONTACT_ADRESSE = 'Restaurant universitaire MundiaFood, Campus universitaire, Avenue Hassan II, Rabat';
+const CONTACT_ADRESSE = 'Restaurant universitaire Mundiapolis, Campus universitaire, Avenue Hassan II, Rabat';
 const CONTACT_TELEPHONE = '+212 537 00 00 10';
-const CONTACT_EMAIL = 'contact@mundiafood.ma';
+const CONTACT_EMAIL = 'contact@mundiapolis.ma';
 
 const NAV_LINKS = [
     ['label' => 'Accueil', 'url' => 'index.php', 'key' => 'accueil'],
@@ -78,8 +78,8 @@ const TRIS_MENU = [
 ];
 
 const SOCIAL_LINKS = [
-    ['label' => 'Facebook · @mundiafood', 'url' => 'contact.php#reseaux'],
-    ['label' => 'Instagram · @mundiafood', 'url' => 'contact.php#reseaux'],
+    ['label' => 'Facebook · @mundiapolis', 'url' => 'contact.php#reseaux'],
+    ['label' => 'Instagram · @mundiapolis', 'url' => 'contact.php#reseaux'],
 ];
 
 const TEAM = [
@@ -115,7 +115,7 @@ const FIGURES = [
 ];
 
 const COPY = [
-    'meta_description' => 'MundiaFood, le restaurant universitaire : menu, horaires, réservation et commande en ligne.',
+    'meta_description' => 'Mundiapolis, le restaurant universitaire : menu, horaires, réservation et commande en ligne.',
     'skip' => 'Aller au contenu',
     'nav_main' => 'Navigation principale',
     'nav_toggle' => 'Ouvrir le menu',
@@ -146,7 +146,7 @@ const COPY = [
     'home_best_empty' => 'Les meilleures ventes apparaîtront après les premières commandes.',
     'home_status' => 'Service du moment',
     'home_about_title' => 'Une cantine qui cuisine',
-    'home_about_text' => 'MundiaFood prépare sur place des repas accessibles pour toute la communauté universitaire. Les menus changent avec la saison, et un plat végétarien est proposé chaque jour.',
+    'home_about_text' => 'Mundiapolis prépare sur place des repas accessibles pour toute la communauté universitaire. Les menus changent avec la saison, et un plat végétarien est proposé chaque jour.',
     'home_about_more' => 'Notre histoire',
     'add_cart' => 'Ajouter au panier',
     'unavailable' => 'Indisponible',
@@ -177,7 +177,7 @@ const COPY = [
     'menu_day_title' => 'Menu du jour',
     'menu_day_empty' => 'Aucun menu n’est publié pour aujourd’hui.',
     'about_story_title' => 'Notre histoire',
-    'about_story' => 'MundiaFood est le restaurant du campus. Depuis 2011, les équipes de cuisine préparent des repas faits maison pour les étudiants, les enseignants et le personnel. Les produits de saison et les recettes marocaines sont au centre de l’assiette, avec une alternative végétarienne à chaque service.',
+    'about_story' => 'Mundiapolis est le restaurant du campus. Depuis 2011, les équipes de cuisine préparent des repas faits maison pour les étudiants, les enseignants et le personnel. Les produits de saison et les recettes marocaines sont au centre de l’assiette, avec une alternative végétarienne à chaque service.',
     'about_mission_title' => 'Mission',
     'about_mission' => 'Nourrir la communauté universitaire avec des repas accessibles, préparés sur place, et laisser à chacun le temps de manger entre deux cours.',
     'about_values_title' => 'Valeurs',

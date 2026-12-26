@@ -6,6 +6,7 @@ require_admin();
 
 $errors = [];
 $edit = null;
+$page = max(1, (int) ($_GET['page'] ?? $_POST['page'] ?? 1));
 if (isset($_GET['edit'])) {
     $edit = plat_par_id((int) $_GET['edit']);
 }
@@ -21,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 supprimer_image_locale((string) $plat['image']);
             }
             flash('success', COPY['deleted']);
-            redirect('admin/plats.php');
+            redirect('admin/plats.php?page=' . $page);
         }
         $data = [
             'categorie_id' => (int) ($_POST['categorie_id'] ?? 0),
@@ -58,19 +59,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 creer_plat($data);
             }
             flash('success', COPY['saved']);
-            redirect('admin/plats.php');
+            redirect('admin/plats.php?page=' . $page);
         }
     } catch (PDOException $e) {
         error_log($e->getMessage());
         flash('error', COPY['delete_blocked']);
-        redirect('admin/plats.php');
+        redirect('admin/plats.php?page=' . $page);
     }
 }
 
 $page_title = 'Plats';
 $admin_key = 'plats';
 $categories = lister_categories();
-$plats = lister_plats(['limit' => 200, 'offset' => 0, 'tri' => 'nom']);
+$plats = lister_plats([
+    'limit' => PER_PAGE,
+    'offset' => ($page - 1) * PER_PAGE,
+    'tri' => 'nom',
+]);
+$pagination = pagination_state($page, (int) $plats['total']);
+if ($pagination['page'] !== $page) {
+    $page = $pagination['page'];
+    $plats = lister_plats([
+        'limit' => PER_PAGE,
+        'offset' => $pagination['offset'],
+        'tri' => 'nom',
+    ]);
+}
 $form = $edit ?? [
     'id' => 0,
     'categorie_id' => (int) ($categories[0]['id'] ?? 0),
@@ -87,6 +101,7 @@ require __DIR__ . '/includes/admin_header.php';
 <?php render_errors($errors); ?>
 <form class="admin-form summary" method="post" enctype="multipart/form-data">
     <?= csrf_field() ?>
+    <input type="hidden" name="page" value="<?= $page ?>">
     <input type="hidden" name="action" value="<?= $edit ? 'update' : 'create' ?>">
     <input type="hidden" name="id" value="<?= (int) ($form['id'] ?? 0) ?>">
     <input type="hidden" name="image_actuelle" value="<?= e((string) ($form['image'] ?? '')) ?>">
@@ -125,9 +140,10 @@ require __DIR__ . '/includes/admin_header.php';
                 <td><?= e(format_prix($plat['prix'])) ?></td>
                 <td><?= (int) $plat['stock'] ?></td>
                 <td class="inline-form">
-                    <a class="btn btn--ghost" href="<?= e(url('admin/plats.php?edit=' . (int) $plat['id'])) ?>"><?= e(COPY['edit']) ?></a>
+                    <a class="btn btn--ghost" href="<?= e(url('admin/plats.php?edit=' . (int) $plat['id'] . '&page=' . $page)) ?>"><?= e(COPY['edit']) ?></a>
                     <form method="post" data-confirm="<?= e(COPY['confirm_delete']) ?>">
                         <?= csrf_field() ?>
+                        <input type="hidden" name="page" value="<?= $page ?>">
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="id" value="<?= (int) $plat['id'] ?>">
                         <button class="btn btn--danger" type="submit"><?= e(COPY['delete']) ?></button>
@@ -138,4 +154,5 @@ require __DIR__ . '/includes/admin_header.php';
         </tbody>
     </table>
 </div>
+<?php render_pagination($pagination['page'], $pagination['pages'], [], 'admin/plats.php'); ?>
 <?php require __DIR__ . '/includes/admin_footer.php'; ?>

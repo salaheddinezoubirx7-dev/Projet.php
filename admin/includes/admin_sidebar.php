@@ -15,7 +15,9 @@ $links = [
 $unread = compter_messages_non_lus();
 ?>
 <aside class="admin-sidebar">
-    <a class="brand" href="<?= e(url('admin/index.php')) ?>"><img src="<?= e(url('images/logo.svg')) ?>" alt=""><span><?= e(SITE_NAME) ?></span></a>
+    <a class="uni-badge uni-badge--sidebar" href="<?= e(url('admin/index.php')) ?>">
+        <img src="<?= e(url('images/logo-mundiapolis.png')) ?>" width="539" height="156" alt="Université Mundiapolis">
+    </a>
     <nav aria-label="<?= e(COPY['nav_admin']) ?>">
         <?php foreach ($links as $key => [$label, $href]): ?>
             <a class="<?= ($admin_key ?? '') === $key ? 'is-active' : '' ?>" href="<?= e(url($href)) ?>"<?= ($admin_key ?? '') === $key ? ' aria-current="page"' : '' ?>>

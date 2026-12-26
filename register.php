@@ -61,6 +61,9 @@ require __DIR__ . '/includes/navbar.php';
 <main id="contenu">
     <div class="container">
         <form class="auth-card stack" method="post">
+            <div class="auth-card__brand">
+                <img src="<?= e(url('images/logo-mundiapolis.png')) ?>" width="539" height="156" alt="Université Mundiapolis">
+            </div>
             <h1><?= e(COPY['register_title']) ?></h1>
             <?php render_errors($errors); ?>
             <?= csrf_field() ?>

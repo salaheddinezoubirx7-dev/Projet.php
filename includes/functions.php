@@ -179,7 +179,7 @@ function pagination_state(int $page, int $total, int $perPage = PER_PAGE): array
     ];
 }
 
-function render_pagination(int $page, int $pages, array $query): void
+function render_pagination(int $page, int $pages, array $query, string $path = 'menu.php'): void
 {
     if ($pages <= 1) {
         return;
@@ -188,21 +188,21 @@ function render_pagination(int $page, int $pages, array $query): void
     $start = max(1, $page - 2);
     $end = min($pages, $page + 2);
     if ($start > 1) {
-        echo pagination_link(1, $query, false, '1');
+        echo pagination_link(1, $query, false, '1', $path);
     }
     for ($i = $start; $i <= $end; $i++) {
-        echo pagination_link($i, $query, $i === $page, (string) $i);
+        echo pagination_link($i, $query, $i === $page, (string) $i, $path);
     }
     if ($end < $pages) {
-        echo pagination_link($pages, $query, false, (string) $pages);
+        echo pagination_link($pages, $query, false, (string) $pages, $path);
     }
     echo '</nav>';
 }
 
-function pagination_link(int $page, array $query, bool $current, string $label): string
+function pagination_link(int $page, array $query, bool $current, string $label, string $path): string
 {
     $query['page'] = $page;
-    $href = url('menu.php') . '?' . http_build_query($query);
+    $href = url($path) . '?' . http_build_query($query);
     $class = 'pagination__link' . ($current ? ' is-active' : '');
     $aria = $current ? ' aria-current="page"' : '';
     return '<a class="' . $class . '" href="' . e($href) . '"' . $aria . '>' . e($label) . '</a>';

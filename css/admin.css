@@ -16,7 +16,21 @@
   gap: var(--space-4);
 }
 
-.admin-sidebar a {
+.admin-sidebar .brand--sidebar {
+  color: var(--color-on-primary);
+}
+
+.admin-sidebar .brand--sidebar .brand__name {
+  color: var(--color-on-primary);
+}
+
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.admin-sidebar nav a {
   color: var(--color-on-primary);
   text-decoration: none;
   display: flex;
@@ -26,8 +40,8 @@
   border-radius: var(--radius-sm);
 }
 
-.admin-sidebar a.is-active,
-.admin-sidebar a:hover {
+.admin-sidebar nav a.is-active,
+.admin-sidebar nav a:hover {
   background: var(--color-hero-2);
   color: var(--color-on-primary);
 }

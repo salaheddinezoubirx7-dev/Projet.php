@@ -19,32 +19,43 @@ require __DIR__ . '/includes/navbar.php';
 <main id="contenu">
     <div class="container">
         <section class="hero">
-            <p class="eyebrow"><?= e(COPY['hero_kicker']) ?></p>
-            <h1><?= e(COPY['hero_title']) ?></h1>
-            <p><?= e(COPY['hero_text']) ?></p>
-            <div class="hero__actions">
-                <a class="btn btn--primary" href="<?= e(url('menu.php')) ?>"><?= e(COPY['cta_menu']) ?></a>
-                <a class="btn btn--ghost" href="<?= e(url('reservation.php')) ?>"><?= e(COPY['cta_reserve']) ?></a>
+            <div class="hero__grid">
+                <div class="hero__content">
+                    <div class="hero__top">
+                        <span class="uni-badge uni-badge--hero">
+                            <img src="<?= e(url('images/logo-mundiapolis.png')) ?>" width="539" height="156" alt="Université Mundiapolis — Honoris United Universities">
+                        </span>
+                        <p class="eyebrow"><?= e(COPY['hero_kicker']) ?></p>
+                    </div>
+                    <h1><?= e(COPY['hero_title']) ?></h1>
+                    <p class="hero__desc"><?= e(COPY['hero_text']) ?></p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="<?= e(url('menu.php')) ?>"><?= e(COPY['cta_menu']) ?></a>
+                        <a class="btn btn--ghost" href="<?= e(url('reservation.php')) ?>"><?= e(COPY['cta_reserve']) ?></a>
+                    </div>
+                </div>
+                <div class="hero__media">
+                    <img class="hero__photo" src="<?= e(url('assets/images/accueil-plat.jpg')) ?>" alt="Table du restaurant : tajine, pain et thé à la menthe" width="1400" height="788">
+                </div>
             </div>
-            <img class="hero__photo" src="<?= e(url('assets/images/accueil-plat.jpg')) ?>" alt="Table du restaurant : tajine, pain et thé à la menthe" width="1400" height="788">
         </section>
 
         <section class="section split">
-            <div>
+            <div class="summary stack">
                 <div class="section-head">
                     <h2><?= e(COPY['home_status']) ?></h2>
                 </div>
                 <?php render_badge_ouverture(); ?>
-                <p><?= e(jour_label((int) $etat['jour'])) ?> <?= e(format_date($etat['date'])) ?></p>
+                <p class="status-date"><?= e(jour_label((int) $etat['jour'])) ?> <?= e(format_date($etat['date'])) ?></p>
                 <?php render_horaires_jour($etat['horaires']); ?>
                 <?php if ($etat['closure'] !== null): ?>
-                    <p><?= e($etat['closure']['motif']) ?></p>
+                    <p class="alert alert--info"><?= e($etat['closure']['motif']) ?></p>
                 <?php endif; ?>
             </div>
-            <div class="summary">
+            <div class="summary stack">
                 <h2><?= e(COPY['home_about_title']) ?></h2>
                 <p><?= e(COPY['home_about_text']) ?></p>
-                <p><a class="btn btn--accent" href="<?= e(url('about.php')) ?>"><?= e(COPY['home_about_more']) ?></a></p>
+                <p class="summary__cta"><a class="btn btn--accent" href="<?= e(url('about.php')) ?>"><?= e(COPY['home_about_more']) ?></a></p>
             </div>
         </section>
 
@@ -52,7 +63,9 @@ require __DIR__ . '/includes/navbar.php';
             <div class="section-head">
                 <div>
                     <h2><?= e(COPY['home_today']) ?></h2>
-                    <p><?= e($menuTitle) ?></p>
+                    <?php if ($menuTitle !== '' && $menuTitle !== COPY['home_today']): ?>
+                        <p class="section-head__sub"><?= e($menuTitle) ?></p>
+                    <?php endif; ?>
                 </div>
                 <a href="<?= e(url('menu-du-jour.php')) ?>"><?= e(COPY['home_today_link']) ?></a>
             </div>
@@ -74,7 +87,7 @@ require __DIR__ . '/includes/navbar.php';
             <?php if ($best === []): ?>
                 <p><?= e(COPY['home_best_empty']) ?></p>
             <?php else: ?>
-                <div class="grid-cards">
+                <div class="grid-cards grid-cards--4">
                     <?php foreach ($best as $plat): ?>
                         <?php render_plat_card($plat); ?>
                     <?php endforeach; ?>

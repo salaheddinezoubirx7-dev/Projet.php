@@ -4,6 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (toggle && burger) {
         const sync = () => burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false");
         toggle.addEventListener("change", sync);
+        burger.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggle.checked = !toggle.checked;
+                sync();
+            }
+        });
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape" && toggle.checked) {
                 toggle.checked = false;

@@ -11,18 +11,25 @@ require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>
 <main id="contenu">
-    <div class="container stack">
-        <section>
-            <p class="eyebrow"><?= e(SITE_TAGLINE) ?></p>
-            <h1><?= e(COPY['about_story_title']) ?></h1>
-            <p><?= e(COPY['about_story']) ?></p>
-            <img class="about-photo" src="<?= e(url('assets/images/a-propos-salle.jpg')) ?>" alt="Salle du restaurant, tables dressées" width="1400" height="1867">
+    <div class="container stack stack--lg">
+        <section class="about-hero split">
+            <div class="stack">
+                <div class="uni-badge">
+                    <img src="<?= e(url('images/logo-mundiapolis.png')) ?>" width="539" height="156" alt="Université Mundiapolis — Honoris United Universities">
+                </div>
+                <p class="eyebrow"><?= e(SITE_TAGLINE) ?></p>
+                <h1><?= e(COPY['about_story_title']) ?></h1>
+                <p><?= e(COPY['about_story']) ?></p>
+            </div>
+            <div>
+                <img class="about-photo" src="<?= e(url('assets/images/a-propos-salle.jpg')) ?>" alt="Salle du restaurant, tables dressées" width="1400" height="1867">
+            </div>
         </section>
-        <section class="summary">
+        <section class="summary stack">
             <h2><?= e(COPY['about_mission_title']) ?></h2>
             <p><?= e(COPY['about_mission']) ?></p>
         </section>
-        <section>
+        <section class="stack">
             <h2><?= e(COPY['about_values_title']) ?></h2>
             <div class="grid-4">
                 <?php foreach (VALUES as $value): ?>
@@ -33,16 +40,16 @@ require __DIR__ . '/includes/navbar.php';
                 <?php endforeach; ?>
             </div>
         </section>
-        <section>
+        <section class="stack">
             <h2><?= e(COPY['about_figures_title']) ?></h2>
             <div class="grid-4">
                 <?php foreach (FIGURES as $figure): ?>
-                    <p class="figure"><strong><?= e($figure['valeur']) ?></strong><?= e($figure['label']) ?></p>
+                    <p class="figure"><strong><?= e($figure['valeur']) ?></strong><span><?= e($figure['label']) ?></span></p>
                 <?php endforeach; ?>
             </div>
-            <p><?= e(sprintf(COPY['about_live'], (int) ($stats['commandes_total'] ?? 0))) ?></p>
+            <p class="about-live"><?= e(sprintf(COPY['about_live'], (int) ($stats['commandes_total'] ?? 0))) ?></p>
         </section>
-        <section>
+        <section class="stack">
             <h2><?= e(COPY['about_team_title']) ?></h2>
             <div class="grid-3">
                 <?php foreach (TEAM as $member): ?>

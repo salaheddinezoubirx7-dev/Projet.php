@@ -1,7 +1,93 @@
 ﻿/* Breakpoints match variables.css: --bp-md 48rem, --bp-lg 64rem.
    Custom properties cannot be used inside media query conditions. */
 
+@media (max-width: 24rem) {
+  .brand__logo {
+    height: 2.25rem;
+  }
+
+  .brand__sub {
+    display: none;
+  }
+}
+
+@media (min-width: 32rem) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  .grid-cards,
+  .grid-cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 48rem) {
+  .hero {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-6);
+  }
+
+  .filters {
+    grid-template-columns: 1.4fr auto auto auto;
+  }
+
+  .split,
+  .detail,
+  .contact-grid,
+  .reserve-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  .detail {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+
+  .cart-line {
+    grid-template-columns: 5rem 1.4fr auto auto auto;
+  }
+}
+
+@media (min-width: 56rem) {
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62rem) {
+  .grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .admin-sidebar {
+    width: var(--sidebar);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+@media (min-width: 68rem) {
   .burger,
   .nav-toggle {
     display: none;
@@ -18,42 +104,27 @@
     background: transparent;
     flex: 1;
     justify-content: flex-end;
+    gap: var(--space-3);
   }
 
   .nav-links,
   .nav-actions {
     flex-direction: row;
     align-items: center;
+    gap: var(--space-1);
   }
 
-  .filters {
-    grid-template-columns: 1.4fr auto auto auto;
+  .nav-actions {
+    gap: var(--space-2);
   }
 
-  .split,
-  .detail,
-  .contact-grid,
-  .reserve-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+  .nav-link,
+  .nav-action {
+    padding: 0.4rem 0.65rem;
   }
 
-  .detail {
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: start;
-  }
-
-  .cart-line {
-    grid-template-columns: 5rem 1.4fr auto auto auto;
-  }
-}
-
-@media (min-width: 64rem) {
-  .admin-sidebar {
-    width: var(--sidebar);
-    position: sticky;
-    top: 0;
-    height: 100vh;
+  .grid-cards--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

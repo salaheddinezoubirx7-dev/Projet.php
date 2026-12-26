@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MundiaFood">
-  <rect width="64" height="64" rx="16" fill="#C4522A"/>
-  <path d="M12 40c6-14 14-20 20-20s14 6 20 20" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
-  <path d="M18 40h28c0 6-6 10-14 10s-14-4-14-10z" fill="#FFFDF8"/>
-  <circle cx="40" cy="20" r="4" fill="#F2C14E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mundiapolis">
+  <rect width="64" height="64" rx="16" fill="#087F96"/>
+  <path d="M13 20h9l10 20 10-20h9v24H42V30l-10 14-10-14v14H13z" fill="#FFFFFF"/>
+  <path d="M13 49h38" stroke="#E0B23A" stroke-width="3" stroke-linecap="round"/>
 </svg>

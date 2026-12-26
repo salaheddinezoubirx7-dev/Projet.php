@@ -597,8 +597,10 @@ function changer_statut_commande(int $id, string $statut): array
             $details = $pdo->prepare('SELECT plat_id, quantite FROM commande_details WHERE commande_id = :id');
             $details->bindValue(':id', $id, PDO::PARAM_INT);
             $details->execute();
+            $detailRows = $details->fetchAll();
+            $details->closeCursor();
             $restore = $pdo->prepare('UPDATE plats SET stock = stock + :qty, disponible = 1 WHERE id = :pid');
-            foreach ($details as $row) {
+            foreach ($detailRows as $row) {
                 $restore->bindValue(':qty', (int) $row['quantite'], PDO::PARAM_INT);
                 $restore->bindValue(':pid', (int) $row['plat_id'], PDO::PARAM_INT);
                 $restore->execute();
@@ -771,8 +773,10 @@ function creer_reservation(int $userId, string $date, string $creneau, int $nb, 
         $sum->bindValue(':date', $date);
         $sum->bindValue(':creneau', $creneau . ':00');
         $sum->execute();
+        $sumRows = $sum->fetchAll();
+        $sum->closeCursor();
         $places = 0;
-        foreach ($sum as $row) {
+        foreach ($sumRows as $row) {
             $places += (int) $row['nb_personnes'];
         }
         if ($places > capacite_creneau()) {
